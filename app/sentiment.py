@@ -5,7 +5,20 @@ Mendukung:
 - MODEL_BACKEND=mock      -> mode ringan untuk development & unit/integration test
 - MODEL_BACKEND=indobert  -> memuat model IndoBERT hasil fine-tuning sekali saat server start
 """
+from html import unescape
+import os
 from pathlib import Path
+import re
+
+HTML_TAG = re.compile(r"</?[a-zA-Z][^<>]*>")
+URL_PATTERN = re.compile(r"(?:https?://|www\.)[^\s<>]+", re.IGNORECASE)
+
+
+def clean_review(text: str) -> str:
+    """Samakan pembersihan ringan dengan scripts/prepare_dataset.py."""
+    text = HTML_TAG.sub(" ", unescape(text))
+    text = URL_PATTERN.sub(" ", text)
+    return " ".join(text.lower().split())
 
 
 NEGATIVE_HINTS = (
@@ -40,6 +53,8 @@ class SentimentService:
                 f"Folder model IndoBERT tidak ditemukan di '{self.model_dir}'. "
                 "Letakkan hasil ekspor model dari Dimas atau gunakan MODEL_BACKEND=mock di .env."
             )
+        os.environ.setdefault("USE_TF", "0")
+        os.environ.setdefault("USE_TORCH", "1")
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -54,8 +69,9 @@ class SentimentService:
         return self._predict_mock(text)
 
     def _predict_indobert(self, text: str) -> dict:
+        cleaned = clean_review(text) or text.strip()
         inputs = self.tokenizer(
-            text,
+            cleaned,
             return_tensors="pt",
             truncation=True,
             padding=True,
