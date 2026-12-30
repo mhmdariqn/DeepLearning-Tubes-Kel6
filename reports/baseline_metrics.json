@@ -1,0 +1,85 @@
+{
+  "model": "TF-IDF + Logistic Regression",
+  "random_state": 42,
+  "splits": {
+    "train": {
+      "path": "data/processed/train.csv",
+      "rows": 4230,
+      "sha256": "b502e137ecafe1f80bcaaa2406149a62e25e318b11930be4b1d2251aca012087"
+    },
+    "val": {
+      "path": "data/processed/val.csv",
+      "rows": 529,
+      "sha256": "3bd697853d3f3cc74f07375f10038d2aef27f4dbde8bd9091da10d8c5bbeca01"
+    },
+    "test": {
+      "path": "data/processed/test.csv",
+      "rows": 529,
+      "sha256": "01451a75d9f6f3570c53299f27b20f65e4baeaed28c5f1060fdefdf6146299f8"
+    }
+  },
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "sublinear_tf": true,
+    "lowercase": false
+  },
+  "selection": {
+    "metric": "Macro F1",
+    "validation_results": [
+      {
+        "C": 0.1,
+        "macro_f1": 0.9081969109735639
+      },
+      {
+        "C": 1.0,
+        "macro_f1": 0.9468097331149989
+      },
+      {
+        "C": 10.0,
+        "macro_f1": 0.9563814570106223
+      }
+    ],
+    "selected_C": 10.0,
+    "tie_breaker": "smallest C"
+  },
+  "test": {
+    "accuracy": 0.947069943289225,
+    "macro_f1": 0.9468875502008032,
+    "per_class": {
+      "Negative": {
+        "precision": 0.9333333333333333,
+        "recall": 0.9672727272727273,
+        "f1": 0.95,
+        "support": 275
+      },
+      "Positive": {
+        "precision": 0.9631147540983607,
+        "recall": 0.9251968503937008,
+        "f1": 0.9437751004016064,
+        "support": 254
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Negative",
+        "Positive"
+      ],
+      "rows": "actual",
+      "columns": "predicted",
+      "values": [
+        [
+          266,
+          9
+        ],
+        [
+          19,
+          235
+        ]
+      ]
+    }
+  }
+}
