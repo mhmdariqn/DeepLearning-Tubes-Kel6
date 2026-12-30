@@ -1,4 +1,10 @@
-"""Entry point untuk menjalankan server Flask secara lokal.
+"""Entry point untuk menjalankan server Flask secara lokal."""
+import os
+from app import create_app
 
-TODO (Ariq): Import create_app dari app dan jalankan server Flask.
-"""
+app = create_app()
+
+if __name__ == "__main__":
+    port = int(os.getenv("PORT", "5000"))
+    debug = os.getenv("FLASK_DEBUG", "true").lower() == "true"
+    app.run(host="127.0.0.1", port=port, debug=debug)
