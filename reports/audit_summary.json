@@ -1,0 +1,39 @@
+{
+  "dataset": "data/PRDECT-ID Dataset.csv",
+  "raw": {
+    "rows": 5400,
+    "columns": 11,
+    "null_values_by_column": {
+      "Category": 0,
+      "Product Name": 0,
+      "Location": 0,
+      "Price": 0,
+      "Overall Rating": 0,
+      "Number Sold": 0,
+      "Total Review": 0,
+      "Customer Rating": 0,
+      "Customer Review": 0,
+      "Sentiment": 0,
+      "Emotion": 0
+    },
+    "blank_reviews": 0,
+    "missing_sentiments": 0,
+    "invalid_sentiments": 0,
+    "sentiment_distribution": {
+      "Negative": 2821,
+      "Positive": 2579
+    },
+    "exact_duplicate_rows": 95,
+    "conflicting_review_texts": 0
+  },
+  "exact_deduplication_preview": {
+    "rows": 5305,
+    "excluded_blank_reviews_or_invalid_sentiments": 0,
+    "excluded_conflicting_rows": 0,
+    "duplicate_rows_removed": 95,
+    "sentiment_distribution": {
+      "Negative": 2752,
+      "Positive": 2553
+    }
+  }
+}

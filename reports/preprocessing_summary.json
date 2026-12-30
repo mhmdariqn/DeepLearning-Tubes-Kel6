@@ -1,0 +1,48 @@
+{
+  "dataset": "data/PRDECT-ID Dataset.csv",
+  "random_state": 42,
+  "target_split_ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "raw_rows": 5400,
+  "removed_rows": {
+    "blank_after_cleaning": 0,
+    "missing_or_invalid_sentiment": 0,
+    "conflicting_labels": 0,
+    "duplicate_cleaned_review": 112
+  },
+  "conflicting_review_texts": 0,
+  "clean_rows": 5288,
+  "clean_sentiment_distribution": {
+    "Negative": 2746,
+    "Positive": 2542
+  },
+  "splits": {
+    "train": {
+      "path": "data/processed/train.csv",
+      "rows": 4230,
+      "sentiment_distribution": {
+        "Negative": 2197,
+        "Positive": 2033
+      }
+    },
+    "val": {
+      "path": "data/processed/val.csv",
+      "rows": 529,
+      "sentiment_distribution": {
+        "Negative": 274,
+        "Positive": 255
+      }
+    },
+    "test": {
+      "path": "data/processed/test.csv",
+      "rows": 529,
+      "sentiment_distribution": {
+        "Negative": 275,
+        "Positive": 254
+      }
+    }
+  }
+}
