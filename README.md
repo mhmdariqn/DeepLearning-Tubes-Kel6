@@ -2,6 +2,14 @@
 
 Mini Project Tugas Besar Mata Kuliah Pengantar Deep Learning — **Kelompok 6** (S1 Sistem Informasi, Universitas Telkom).
 
+## Pembagian Tugas Tim
+| Anggota | Peran | Direktori / Modul Utama |
+| :--- | :--- | :--- |
+| **Dimas** | Data & Modeling | `data/`, `scripts/`, `reports/` |
+| **Ariq** | Backend & Integrasi Model | `run.py`, `app/{__init__,database,sentiment,triage,routes}.py`, `tests/` |
+| **Ai** | Frontend Pelanggan | `app/templates/{index,status}.html`, `app/static/js/customer.js` |
+| **Abdul** | Frontend Admin Dashboard | `app/templates/admin.html`, `app/static/js/admin.js` |
+
 ## Ringkasan Proyek
 Aplikasi web *end-to-end* (Flask + SQLite + HTML/Tailwind/Chart.js) yang menggunakan model **Fine-Tuned IndoBERT** pada dataset **PRDECT-ID** untuk mengklasifikasikan sentimen ulasan pelanggan, menerapkan aturan prioritas tiket otomatis (*auto-triaging*), serta menyediakan alur penanganan tiket oleh Admin CS (*Human-in-the-Loop*) hingga pemantauan balasan resmi oleh pelanggan.
 
