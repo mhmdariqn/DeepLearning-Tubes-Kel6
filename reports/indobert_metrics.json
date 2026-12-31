@@ -1,11 +1,9 @@
 {
   "model": "indobenchmark/indobert-base-p1",
-  "pretrained_source": {
-    "kind": "local_copy",
-    "revision": "c2cd0b51ddce6580eb35263b39b0a1e5fb0a39e2",
-    "weights_sha256": "725fead20c01d47e0192426ac1474eff19e993b52b971c05bca5e96054be41f8"
-  },
-  "export_path": "models/indobert_sentiment",
+  "preprocessing": "normalized_v2",
+  "slang_dict_size": 136,
+  "max_length": 128,
+  "weights_sha256": "3fe32966bc2c4b9e521a5602d315c7c31b1d2c928b0a0c60675bcd0668cbaf85",
   "id2label": {
     "0": "Negative",
     "1": "Positive"
@@ -14,28 +12,6 @@
     "Negative": 0,
     "Positive": 1
   },
-  "max_length": 128,
-  "splits": {
-    "train": {
-      "path": "data/processed/train.csv",
-      "rows": 4230,
-      "sha256": "b502e137ecafe1f80bcaaa2406149a62e25e318b11930be4b1d2251aca012087"
-    },
-    "val": {
-      "path": "data/processed/val.csv",
-      "rows": 529,
-      "sha256": "3bd697853d3f3cc74f07375f10038d2aef27f4dbde8bd9091da10d8c5bbeca01"
-    },
-    "test": {
-      "path": "data/processed/test.csv",
-      "rows": 529,
-      "sha256": "01451a75d9f6f3570c53299f27b20f65e4baeaed28c5f1060fdefdf6146299f8"
-    }
-  },
-  "backend_source_sha256": {
-    "sentiment.py": "8c51d2a2daa410727b1131cda9dd239aa07c98566de21283d4a651e27ad4b5b8",
-    "triage.py": "597dd9339023b60a56d0e5e6a928372ff988eabf8b263553c21aa3bb6808015e"
-  },
   "training": {
     "optimizer": "AdamW",
     "weight_decay": 0.01,
@@ -43,108 +19,50 @@
     "batch_size": 16,
     "max_epochs": 5,
     "patience": 2,
-    "device": "cpu",
+    "label_smoothing": 0.05,
+    "device": "cuda",
     "random_state": 42,
-    "best_epoch": 2,
+    "best_epoch": 1,
     "history": [
       {
         "epoch": 1,
-        "train_loss": 0.1319807559072346,
-        "val_macro_f1": 0.9620069522249992
+        "train_loss": 0.2662324270821343,
+        "val_loss": 0.10402220251753982,
+        "val_macro_f1": 0.9713959432269292
       },
       {
         "epoch": 2,
-        "train_loss": 0.0455329852702149,
-        "val_macro_f1": 0.9791870093173811
+        "train_loss": 0.1540258214897529,
+        "val_loss": 0.11927171306465062,
+        "val_macro_f1": 0.965771550041213
       },
       {
         "epoch": 3,
-        "train_loss": 0.03772652264836907,
-        "val_macro_f1": 0.9773058773058774
-      },
-      {
-        "epoch": 4,
-        "train_loss": 0.015294811637882511,
-        "val_macro_f1": 0.9791870093173811
+        "train_loss": 0.13509460969229614,
+        "val_loss": 0.10629651099868374,
+        "val_macro_f1": 0.971370202513181
       }
     ]
   },
-  "threshold_analysis": {
-    "initial_threshold": 0.75,
-    "recommended_threshold": 0.75,
-    "criterion": "Minimize HIGH + MEDIUM without increasing classification errors routed to LOW versus the initial threshold.",
-    "validation_results": [
-      {
-        "threshold": 0.65,
-        "high": 3,
-        "medium": 268,
-        "low": 258,
-        "admin_review": 271,
-        "classification_errors_in_low": 7,
-        "classification_errors_in_review": 4
-      },
-      {
-        "threshold": 0.7,
-        "high": 3,
-        "medium": 268,
-        "low": 258,
-        "admin_review": 271,
-        "classification_errors_in_low": 7,
-        "classification_errors_in_review": 4
-      },
-      {
-        "threshold": 0.75,
-        "high": 3,
-        "medium": 268,
-        "low": 258,
-        "admin_review": 271,
-        "classification_errors_in_low": 7,
-        "classification_errors_in_review": 4
-      },
-      {
-        "threshold": 0.8,
-        "high": 3,
-        "medium": 268,
-        "low": 258,
-        "admin_review": 271,
-        "classification_errors_in_low": 7,
-        "classification_errors_in_review": 4
-      },
-      {
-        "threshold": 0.85,
-        "high": 3,
-        "medium": 268,
-        "low": 258,
-        "admin_review": 271,
-        "classification_errors_in_low": 7,
-        "classification_errors_in_review": 4
-      },
-      {
-        "threshold": 0.9,
-        "high": 3,
-        "medium": 270,
-        "low": 256,
-        "admin_review": 273,
-        "classification_errors_in_low": 6,
-        "classification_errors_in_review": 5
-      }
-    ]
+  "val_best": {
+    "loss": 0.10402220251753982,
+    "macro_f1": 0.9713959432269292
   },
   "test": {
-    "accuracy": 0.9810964083175804,
-    "macro_f1": 0.9810665712240516,
+    "accuracy": 0.9753320683111955,
+    "macro_f1": 0.9752808015789113,
     "per_class": {
       "Negative": {
-        "precision": 0.9818181818181818,
-        "recall": 0.9818181818181818,
-        "f1": 0.9818181818181818,
-        "support": 275
+        "precision": 0.9711191335740073,
+        "recall": 0.9817518248175182,
+        "f1": 0.9764065335753176,
+        "support": 274
       },
       "Positive": {
-        "precision": 0.9803149606299213,
-        "recall": 0.9803149606299213,
-        "f1": 0.9803149606299213,
-        "support": 254
+        "precision": 0.98,
+        "recall": 0.9683794466403162,
+        "f1": 0.974155069582505,
+        "support": 253
       }
     },
     "confusion_matrix": {
@@ -156,25 +74,141 @@
       "columns": "predicted",
       "values": [
         [
-          270,
+          269,
           5
         ],
         [
-          5,
-          249
+          8,
+          245
         ]
       ]
-    },
-    "target_macro_f1": 0.85,
-    "meets_target": true
+    }
   },
-  "cpu_latency": {
-    "mean_ms_per_text": 52.82971099833958,
-    "sample_count": 100,
-    "warmup_count": 5,
-    "device": "cpu",
-    "torch_threads": 6,
-    "platform": "Windows-11-10.0.26300-SP0",
-    "includes": "SentimentService.predict: tokenization, forward pass, softmax, and result formatting"
+  "test_loss": 0.09751679215304539,
+  "threshold_analysis": [
+    {
+      "threshold": 0.65,
+      "HIGH": 1,
+      "MEDIUM": 282,
+      "LOW": 243,
+      "admin_review": 283,
+      "error_in_LOW": 4
+    },
+    {
+      "threshold": 0.7,
+      "HIGH": 1,
+      "MEDIUM": 282,
+      "LOW": 243,
+      "admin_review": 283,
+      "error_in_LOW": 4
+    },
+    {
+      "threshold": 0.75,
+      "HIGH": 1,
+      "MEDIUM": 282,
+      "LOW": 243,
+      "admin_review": 283,
+      "error_in_LOW": 4
+    },
+    {
+      "threshold": 0.8,
+      "HIGH": 1,
+      "MEDIUM": 283,
+      "LOW": 242,
+      "admin_review": 284,
+      "error_in_LOW": 4
+    },
+    {
+      "threshold": 0.85,
+      "HIGH": 1,
+      "MEDIUM": 283,
+      "LOW": 242,
+      "admin_review": 284,
+      "error_in_LOW": 4
+    },
+    {
+      "threshold": 0.9,
+      "HIGH": 1,
+      "MEDIUM": 285,
+      "LOW": 240,
+      "admin_review": 286,
+      "error_in_LOW": 3
+    }
+  ],
+  "challenge_set": [
+    {
+      "text": "Mohon bantu, saldo terpotong dua kali saat checkout.",
+      "actual": "Negative",
+      "pred": "Negative",
+      "confidence": 0.9428,
+      "benar": true
+    },
+    {
+      "text": "Permisi admin, refund saya sudah 7 hari belum masuk juga.",
+      "actual": "Negative",
+      "pred": "Negative",
+      "confidence": 0.7179,
+      "benar": true
+    },
+    {
+      "text": "Pengiriman cepat sih, tapi barangnya rusak parah pas dibuka.",
+      "actual": "Negative",
+      "pred": "Negative",
+      "confidence": 0.9757,
+      "benar": true
+    },
+    {
+      "text": "Lumayan bagus, cuma agak lama sampainya dan packing penyok.",
+      "actual": "Negative",
+      "pred": "Positive",
+      "confidence": 0.9197,
+      "benar": false
+    },
+    {
+      "text": "Barang bagus, tapi ternyata tidak bisa menyala sama sekali.",
+      "actual": "Negative",
+      "pred": "Negative",
+      "confidence": 0.9669,
+      "benar": true
+    },
+    {
+      "text": "Wah luar biasa sekali pelayanannya, pesan senin datang bulan depan.",
+      "actual": "Negative",
+      "pred": "Positive",
+      "confidence": 0.9313,
+      "benar": false
+    },
+    {
+      "text": "brg udh nyampe tp gk sesuai foto, bnr2 kecewa bgt!!",
+      "actual": "Negative",
+      "pred": "Negative",
+      "confidence": 0.9738,
+      "benar": true
+    },
+    {
+      "text": "Admin ramah dan fast respon, masalah cepat selesai. Makasih!",
+      "actual": "Positive",
+      "pred": "Positive",
+      "confidence": 0.9739,
+      "benar": true
+    },
+    {
+      "text": "Awalnya sempat bingung cara pakai, untung admin bantu sampai bisa.",
+      "actual": "Positive",
+      "pred": "Negative",
+      "confidence": 0.7684,
+      "benar": false
+    },
+    {
+      "text": "Bungkus agak penyok sedikit tapi isi aman dan berfungsi dengan baik.",
+      "actual": "Positive",
+      "pred": "Positive",
+      "confidence": 0.9707,
+      "benar": true
+    }
+  ],
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
   }
 }

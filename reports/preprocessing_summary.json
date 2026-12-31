@@ -1,5 +1,5 @@
 {
-  "dataset": "data/PRDECT-ID Dataset.csv",
+  "preprocessing_version": "normalized_v2",
   "random_state": 42,
   "target_split_ratios": {
     "train": 0.8,
@@ -9,39 +9,45 @@
   "raw_rows": 5400,
   "removed_rows": {
     "blank_after_cleaning": 0,
-    "missing_or_invalid_sentiment": 0,
+    "invalid_sentiment": 0,
     "conflicting_labels": 0,
-    "duplicate_cleaned_review": 112
+    "duplicate_normalized_review": 139
   },
-  "conflicting_review_texts": 0,
-  "clean_rows": 5288,
+  "clean_rows": 5261,
   "clean_sentiment_distribution": {
-    "Negative": 2746,
-    "Positive": 2542
+    "Negative": 2737,
+    "Positive": 2524
+  },
+  "slang_dict_size": 136,
+  "text_overlap_check": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "product_overlap": {
+    "val_in_train": "346/385",
+    "test_in_train": "353/398"
   },
   "splits": {
     "train": {
-      "path": "data/processed/train.csv",
-      "rows": 4230,
+      "rows": 4208,
       "sentiment_distribution": {
-        "Negative": 2197,
-        "Positive": 2033
+        "Negative": 2189,
+        "Positive": 2019
       }
     },
     "val": {
-      "path": "data/processed/val.csv",
-      "rows": 529,
+      "rows": 526,
       "sentiment_distribution": {
         "Negative": 274,
-        "Positive": 255
+        "Positive": 252
       }
     },
     "test": {
-      "path": "data/processed/test.csv",
-      "rows": 529,
+      "rows": 527,
       "sentiment_distribution": {
-        "Negative": 275,
-        "Positive": 254
+        "Negative": 274,
+        "Positive": 253
       }
     }
   }
